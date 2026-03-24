@@ -1,5 +1,6 @@
 package com.jiny.litephoto.presentation.compress
 
+import android.app.Activity
 import android.content.Intent
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -209,7 +210,16 @@ fun CompressScreen(
                         context.startActivity(Intent.createChooser(sendIntent, null))
                     }
                 },
-                onSave = { viewModel.saveCurrentImage() }
+                onSave = {
+                    val activity = context as? Activity
+                    if (activity != null) {
+                        AdmobManager.showRewardedInterstitialAd(activity) {
+                            viewModel.saveCurrentImage()
+                        }
+                    } else {
+                        viewModel.saveCurrentImage()
+                    }
+                }
             )
         }
 

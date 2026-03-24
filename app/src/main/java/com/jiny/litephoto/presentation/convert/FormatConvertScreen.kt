@@ -1,4 +1,4 @@
-package com.jiny.litephoto.presentation.heic
+package com.jiny.litephoto.presentation.convert
 
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -51,8 +51,8 @@ import com.jiny.litephoto.presentation.components.ImageThumbnailRow
 import com.jiny.litephoto.presentation.components.QualitySelector
 
 @Composable
-fun HeicConversionScreen(
-    viewModel: HeicConversionViewModel = viewModel()
+fun FormatConvertScreen(
+    viewModel: FormatConvertViewModel = viewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val context = LocalContext.current
@@ -109,14 +109,14 @@ fun HeicConversionScreen(
                     )
                     Spacer(modifier = Modifier.size(8.dp))
                     Text(
-                        text = stringResource(R.string.heic_conversion_title),
+                        text = stringResource(R.string.format_conversion_title),
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onPrimaryContainer
                     )
                 }
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = stringResource(R.string.heic_conversion_desc),
+                    text = stringResource(R.string.format_conversion_desc),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f)
                 )
@@ -268,7 +268,7 @@ fun HeicConversionScreen(
         }
 
         Spacer(modifier = Modifier.height(16.dp))
-        AdBanner(adUnitId = AdmobManager.getHeicBannerAdUnitId())
+        AdBanner(adUnitId = AdmobManager.getFormatConvertBannerAdUnitId())
         Spacer(modifier = Modifier.height(8.dp))
     }
 }

@@ -7,5 +7,6 @@ class LitePhotoApp : Application() {
     override fun onCreate() {
         super.onCreate()
         AdmobManager.initialize(this)
+        AdmobManager.loadRewardedInterstitialAd(this)
     }
 }

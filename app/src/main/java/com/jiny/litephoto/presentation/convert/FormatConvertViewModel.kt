@@ -1,4 +1,4 @@
-package com.jiny.litephoto.presentation.heic
+package com.jiny.litephoto.presentation.convert
 
 import android.app.Application
 import android.net.Uri
@@ -8,13 +8,13 @@ import com.jiny.litephoto.data.repository.DefaultImageProcessingRepository
 import com.jiny.litephoto.data.repository.DefaultImageSaveRepository
 import com.jiny.litephoto.domain.model.ImageFormat
 import com.jiny.litephoto.domain.model.ImageQuality
-import com.jiny.litephoto.domain.usecase.ConvertHeicUseCase
+import com.jiny.litephoto.domain.usecase.ConvertFormatUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-data class HeicUiState(
+data class FormatConvertUiState(
     val selectedImages: List<Uri> = emptyList(),
     val outputFormat: ImageFormat = ImageFormat.JPEG,
     val quality: ImageQuality = ImageQuality.HIGH,
@@ -27,14 +27,14 @@ data class HeicUiState(
     val errorMessage: String? = null
 )
 
-class HeicConversionViewModel(application: Application) : AndroidViewModel(application) {
+class FormatConvertViewModel(application: Application) : AndroidViewModel(application) {
 
     private val processingRepository = DefaultImageProcessingRepository(application)
     private val saveRepository = DefaultImageSaveRepository(application)
-    private val convertUseCase = ConvertHeicUseCase(processingRepository, saveRepository)
+    private val convertUseCase = ConvertFormatUseCase(processingRepository, saveRepository)
 
-    private val _uiState = MutableStateFlow(HeicUiState())
-    val uiState: StateFlow<HeicUiState> = _uiState.asStateFlow()
+    private val _uiState = MutableStateFlow(FormatConvertUiState())
+    val uiState: StateFlow<FormatConvertUiState> = _uiState.asStateFlow()
 
     fun onImagesSelected(uris: List<Uri>) {
         _uiState.value = _uiState.value.copy(
@@ -100,6 +100,6 @@ class HeicConversionViewModel(application: Application) : AndroidViewModel(appli
     }
 
     fun clearImages() {
-        _uiState.value = HeicUiState()
+        _uiState.value = FormatConvertUiState()
     }
 }

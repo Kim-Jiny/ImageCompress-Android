@@ -4,7 +4,7 @@
 
     <string name="compress">圧縮</string>
     <string name="setting">設定</string>
-    <string name="heic_convert">HEIC変換</string>
+    <string name="format_convert">フォーマット変換</string>
 
     <string name="ok">OK</string>
     <string name="cancel">キャンセル</string>
@@ -44,8 +44,8 @@
     <string name="current_version">現在のバージョン: %1$s</string>
     <string name="update_new_version">最新バージョンに更新</string>
 
-    <string name="heic_conversion_title">HEIC → JPEG 変換</string>
-    <string name="heic_conversion_desc">複数のHEIC画像をJPEGまたはPNGに一括変換します。</string>
+    <string name="format_conversion_title">画像フォーマット変換</string>
+    <string name="format_conversion_desc">JPEG ↔ PNG 画像フォーマットを一括変換します。</string>
     <string name="select_images">画像を選択</string>
     <string name="output_format">出力フォーマット</string>
     <string name="image_quality">画像品質</string>

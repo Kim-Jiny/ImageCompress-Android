@@ -7,7 +7,7 @@ import com.jiny.litephoto.domain.model.ImageQuality
 import com.jiny.litephoto.domain.repository.ImageProcessingRepository
 import com.jiny.litephoto.domain.repository.ImageSaveRepository
 
-class ConvertHeicUseCase(
+class ConvertFormatUseCase(
     private val processingRepository: ImageProcessingRepository,
     private val saveRepository: ImageSaveRepository
 ) {

@@ -4,7 +4,7 @@
 
     <string name="compress">Mampatkan</string>
     <string name="setting">Tetapan</string>
-    <string name="heic_convert">Tukar HEIC</string>
+    <string name="format_convert">Tukar Format</string>
 
     <string name="ok">OK</string>
     <string name="cancel">Batal</string>
@@ -44,8 +44,8 @@
     <string name="current_version">Versi semasa: %1$s</string>
     <string name="update_new_version">Kemas kini ke versi terkini</string>
 
-    <string name="heic_conversion_title">Penukaran HEIC → JPEG</string>
-    <string name="heic_conversion_desc">Tukar beberapa imej HEIC kepada JPEG atau PNG secara pukal.</string>
+    <string name="format_conversion_title">Penukaran Format Imej</string>
+    <string name="format_conversion_desc">Tukar format imej JPEG ↔ PNG secara pukal.</string>
     <string name="select_images">Pilih imej</string>
     <string name="output_format">Format output</string>
     <string name="image_quality">Kualiti imej</string>

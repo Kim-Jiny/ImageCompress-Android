@@ -4,7 +4,7 @@
 
     <string name="compress">Komprimieren</string>
     <string name="setting">Einstellungen</string>
-    <string name="heic_convert">HEIC-Konvertierung</string>
+    <string name="format_convert">Formatkonvertierung</string>
 
     <string name="ok">OK</string>
     <string name="cancel">Abbrechen</string>
@@ -44,8 +44,8 @@
     <string name="current_version">Aktuelle Version: %1$s</string>
     <string name="update_new_version">Auf die neueste Version aktualisieren</string>
 
-    <string name="heic_conversion_title">HEIC → JPEG Konvertierung</string>
-    <string name="heic_conversion_desc">Mehrere HEIC-Bilder gleichzeitig in JPEG oder PNG konvertieren.</string>
+    <string name="format_conversion_title">Bildformat-Konvertierung</string>
+    <string name="format_conversion_desc">JPEG ↔ PNG Bildformate im Stapel konvertieren.</string>
     <string name="select_images">Bilder auswählen</string>
     <string name="output_format">Ausgabeformat</string>
     <string name="image_quality">Bildqualität</string>

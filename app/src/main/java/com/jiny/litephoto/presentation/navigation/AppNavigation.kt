@@ -25,16 +25,16 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.jiny.litephoto.R
 import com.jiny.litephoto.presentation.compress.CompressScreen
-import com.jiny.litephoto.presentation.heic.HeicConversionScreen
+import com.jiny.litephoto.presentation.convert.FormatConvertScreen
 import com.jiny.litephoto.presentation.settings.SettingsScreen
 
 sealed class Screen(val route: String, val titleResId: Int, val icon: ImageVector) {
     data object Compress : Screen("compress", R.string.compress, Icons.Default.Compress)
-    data object HeicConvert : Screen("heic_convert", R.string.heic_convert, Icons.Default.SwapHoriz)
+    data object FormatConvert : Screen("format_convert", R.string.format_convert, Icons.Default.SwapHoriz)
     data object Settings : Screen("settings", R.string.setting, Icons.Default.Settings)
 }
 
-val bottomNavItems = listOf(Screen.Compress, Screen.HeicConvert, Screen.Settings)
+val bottomNavItems = listOf(Screen.Compress, Screen.FormatConvert, Screen.Settings)
 
 @Composable
 fun AppNavigation() {
@@ -81,7 +81,7 @@ fun AppNavigation() {
             modifier = Modifier.padding(innerPadding)
         ) {
             composable(Screen.Compress.route) { CompressScreen() }
-            composable(Screen.HeicConvert.route) { HeicConversionScreen() }
+            composable(Screen.FormatConvert.route) { FormatConvertScreen() }
             composable(Screen.Settings.route) { SettingsScreen() }
         }
     }
