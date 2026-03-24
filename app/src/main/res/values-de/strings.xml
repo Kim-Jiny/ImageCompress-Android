@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LitePhoto</string>
+
+    <string name="compress">Komprimieren</string>
+    <string name="setting">Einstellungen</string>
+    <string name="heic_convert">HEIC-Konvertierung</string>
+
+    <string name="ok">OK</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="error">Fehler</string>
+    <string name="save">Speichern</string>
+    <string name="share">Teilen</string>
+
+    <string name="original">Original</string>
+    <string name="high">Hoch</string>
+    <string name="normal">Normal</string>
+    <string name="low">Niedrig</string>
+    <string name="minimum">Minimum</string>
+
+    <string name="image_weight">Bildgewicht</string>
+    <string name="image_weight_body">Das Verringern des Bildgewichts kann die Qualität beeinträchtigen.\nÜberprüfen Sie die Vorschau oben.</string>
+    <string name="image_size">Bildgröße</string>
+    <string name="image_size_body">Kleinere Bildgrößen reduzieren die Dateigröße.\nÜberprüfen Sie das verkleinerte Bild in der Vorschau oben.</string>
+    <string name="compress_notice">Die geschätzte Komprimierungsgröße kann ungenau sein.</string>
+    <string name="add_photo_title">Klicken Sie auf die Schaltfläche, um ein Foto hinzuzufügen.</string>
+    <string name="add_photo_body">Nach dem Hinzufügen eines Fotos wird die Schaltfläche Speichern aktiviert.</string>
+
+    <string name="download_complete">Download abgeschlossen</string>
+    <string name="download_complete_body">Das Bild wurde in der Galerie gespeichert.</string>
+
+    <string name="photo_permission_title">Fotozugriff erforderlich</string>
+    <string name="photo_permission_body">Der Zugriff auf Fotos ist erforderlich, um das Foto zu speichern. Bitte ändern Sie die Berechtigung in den Einstellungen.</string>
+    <string name="go_setting">Zu den Einstellungen</string>
+
+    <string name="email_title">[Image Compress] App-Anfrage</string>
+    <string name="email_body">Bitte schreiben Sie Ihre Anfrage zur App.</string>
+    <string name="email_error1">E-Mail konnte nicht gesendet werden.</string>
+    <string name="contact_us">Kontaktieren Sie uns</string>
+
+    <string name="photo_extension_settings">Foto-Format-Einstellungen</string>
+    <string name="latest_version">Dies ist die neueste Version.</string>
+    <string name="not_latest_version">Neueste Version im Store: %1$s</string>
+    <string name="current_version">Aktuelle Version: %1$s</string>
+    <string name="update_new_version">Auf die neueste Version aktualisieren</string>
+
+    <string name="heic_conversion_title">HEIC → JPEG Konvertierung</string>
+    <string name="heic_conversion_desc">Mehrere HEIC-Bilder gleichzeitig in JPEG oder PNG konvertieren.</string>
+    <string name="select_images">Bilder auswählen</string>
+    <string name="output_format">Ausgabeformat</string>
+    <string name="image_quality">Bildqualität</string>
+    <string name="convert">Konvertieren</string>
+    <string name="save_all">Alle speichern</string>
+    <string name="save_complete">Speichern abgeschlossen</string>
+    <string name="images_saved_format">%1$d Bilder wurden gespeichert.</string>
+    <string name="multi_image_selected">%1$d Bilder ausgewählt</string>
+</resources>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LitePhoto</string>
+
+    <string name="compress">圧縮</string>
+    <string name="setting">設定</string>
+    <string name="heic_convert">HEIC変換</string>
+
+    <string name="ok">OK</string>
+    <string name="cancel">キャンセル</string>
+    <string name="error">エラー</string>
+    <string name="save">保存</string>
+    <string name="share">共有</string>
+
+    <string name="original">オリジナル</string>
+    <string name="high">高品質</string>
+    <string name="normal">標準</string>
+    <string name="low">低</string>
+    <string name="minimum">最小</string>
+
+    <string name="image_weight">画像重量</string>
+    <string name="image_weight_body">画像の重さを減らすと品質が低下する可能性があります。\n上部のプレビューで確認してください。</string>
+    <string name="image_size">画像サイズ</string>
+    <string name="image_size_body">小さい画像サイズはファイルサイズを減少させます。\n画像プレビューでリサイズされた画像を確認してください。</string>
+    <string name="compress_notice">圧縮容量の推定値は正確でない場合があります。</string>
+    <string name="add_photo_title">ボタンをクリックして写真を追加してください。</string>
+    <string name="add_photo_body">写真を追加すると保存ボタンが有効になります。</string>
+
+    <string name="download_complete">ダウンロード完了</string>
+    <string name="download_complete_body">画像がギャラリーに保存されました。</string>
+
+    <string name="photo_permission_title">写真アクセス権限が必要です</string>
+    <string name="photo_permission_body">写真を保存するにはアクセス権限が必要です。設定で権限を変更してください。</string>
+    <string name="go_setting">設定に移動</string>
+
+    <string name="email_title">[Image Compress] アプリに関するお問い合わせ</string>
+    <string name="email_body">アプリに関するお問い合わせ内容を記載してください。</string>
+    <string name="email_error1">メールを送信できませんでした。</string>
+    <string name="contact_us">お問い合わせ</string>
+
+    <string name="photo_extension_settings">写真形式設定</string>
+    <string name="latest_version">これは最新バージョンです。</string>
+    <string name="not_latest_version">ストアの最新バージョン: %1$s</string>
+    <string name="current_version">現在のバージョン: %1$s</string>
+    <string name="update_new_version">最新バージョンに更新</string>
+
+    <string name="heic_conversion_title">HEIC → JPEG 変換</string>
+    <string name="heic_conversion_desc">複数のHEIC画像をJPEGまたはPNGに一括変換します。</string>
+    <string name="select_images">画像を選択</string>
+    <string name="output_format">出力フォーマット</string>
+    <string name="image_quality">画像品質</string>
+    <string name="convert">変換</string>
+    <string name="save_all">すべて保存</string>
+    <string name="save_complete">保存完了</string>
+    <string name="images_saved_format">%1$d枚の画像が保存されました。</string>
+    <string name="multi_image_selected">%1$d枚の画像が選択されました</string>
+</resources>

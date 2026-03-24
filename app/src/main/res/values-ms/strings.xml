@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LitePhoto</string>
+
+    <string name="compress">Mampatkan</string>
+    <string name="setting">Tetapan</string>
+    <string name="heic_convert">Tukar HEIC</string>
+
+    <string name="ok">OK</string>
+    <string name="cancel">Batal</string>
+    <string name="error">Ralat</string>
+    <string name="save">Simpan</string>
+    <string name="share">Kongsi</string>
+
+    <string name="original">Asal</string>
+    <string name="high">Tinggi</string>
+    <string name="normal">Normal</string>
+    <string name="low">Rendah</string>
+    <string name="minimum">Minimum</string>
+
+    <string name="image_weight">Berat imej</string>
+    <string name="image_weight_body">Mengurangkan berat imej mungkin menjejaskan kualiti.\nSemak pratonton di bahagian atas.</string>
+    <string name="image_size">Saiz imej</string>
+    <string name="image_size_body">Saiz imej kecil akan mengurangkan saiz fail.\nSemak imej yang telah diubah saiz dalam pratonton.</string>
+    <string name="compress_notice">Anggaran saiz mampat mungkin tidak tepat.</string>
+    <string name="add_photo_title">Klik butang untuk menambah foto.</string>
+    <string name="add_photo_body">Selepas menambah foto, butang Simpan akan diaktifkan.</string>
+
+    <string name="download_complete">Muat turun selesai</string>
+    <string name="download_complete_body">Imej telah disimpan dalam galeri.</string>
+
+    <string name="photo_permission_title">Akses foto diperlukan</string>
+    <string name="photo_permission_body">Akses kepada foto diperlukan untuk menyimpan imej. Sila ubah kebenaran dalam tetapan.</string>
+    <string name="go_setting">Pergi ke tetapan</string>
+
+    <string name="email_title">[Image Compress] Permintaan maklumat aplikasi</string>
+    <string name="email_body">Sila huraikan permintaan anda berkaitan aplikasi.</string>
+    <string name="email_error1">Tidak dapat menghantar e-mel.</string>
+    <string name="contact_us">Hubungi kami</string>
+
+    <string name="photo_extension_settings">Tetapan format foto</string>
+    <string name="latest_version">Anda menggunakan versi terkini.</string>
+    <string name="not_latest_version">Versi terkini tersedia di kedai: %1$s</string>
+    <string name="current_version">Versi semasa: %1$s</string>
+    <string name="update_new_version">Kemas kini ke versi terkini</string>
+
+    <string name="heic_conversion_title">Penukaran HEIC → JPEG</string>
+    <string name="heic_conversion_desc">Tukar beberapa imej HEIC kepada JPEG atau PNG secara pukal.</string>
+    <string name="select_images">Pilih imej</string>
+    <string name="output_format">Format output</string>
+    <string name="image_quality">Kualiti imej</string>
+    <string name="convert">Tukar</string>
+    <string name="save_all">Simpan semua</string>
+    <string name="save_complete">Simpan selesai</string>
+    <string name="images_saved_format">%1$d imej telah disimpan.</string>
+    <string name="multi_image_selected">%1$d imej dipilih</string>
+</resources>

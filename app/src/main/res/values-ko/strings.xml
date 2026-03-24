@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LitePhoto</string>
+
+    <string name="compress">압축</string>
+    <string name="setting">설정</string>
+    <string name="heic_convert">HEIC 변환</string>
+
+    <string name="ok">확인</string>
+    <string name="cancel">취소</string>
+    <string name="error">오류</string>
+    <string name="save">저장</string>
+    <string name="share">공유</string>
+
+    <string name="original">원본</string>
+    <string name="high">고품질</string>
+    <string name="normal">보통</string>
+    <string name="low">낮음</string>
+    <string name="minimum">최소</string>
+
+    <string name="image_weight">이미지 무게</string>
+    <string name="image_weight_body">이미지 무게가 감소하면 품질이 저하될 수 있습니다.\n상단의 이미지 미리보기를 통해 확인해주세요.</string>
+    <string name="image_size">이미지 크기</string>
+    <string name="image_size_body">이미지 크기가 작을수록 파일 크기가 감소합니다.\n상단의 이미지 미리보기를 통해 확인해주세요.</string>
+    <string name="compress_notice">압축 용량 추정치가 정확하지 않을 수 있습니다.</string>
+    <string name="add_photo_title">버튼을 클릭하여 사진을 추가하세요.</string>
+    <string name="add_photo_body">사진을 추가하면 저장 버튼이 활성화됩니다.</string>
+
+    <string name="download_complete">다운로드 완료</string>
+    <string name="download_complete_body">이미지가 갤러리에 저장되었습니다.</string>
+
+    <string name="photo_permission_title">사진 접근 권한 필요</string>
+    <string name="photo_permission_body">사진을 저장하려면 권한이 필요합니다. 설정에서 권한을 변경해주세요.</string>
+    <string name="go_setting">설정으로 이동</string>
+
+    <string name="email_title">[Image Compress] 앱 문의</string>
+    <string name="email_body">앱에 대한 문의 사항을 작성해주세요.</string>
+    <string name="email_error1">이메일을 보낼 수 없습니다.</string>
+    <string name="contact_us">문의하기</string>
+
+    <string name="photo_extension_settings">사진 확장자 설정</string>
+    <string name="latest_version">최신 버전입니다.</string>
+    <string name="not_latest_version">스토어의 최신 버전: %1$s</string>
+    <string name="current_version">현재 버전: %1$s</string>
+    <string name="update_new_version">최신 버전으로 업데이트</string>
+
+    <string name="heic_conversion_title">HEIC → JPEG 변환</string>
+    <string name="heic_conversion_desc">여러 HEIC 이미지를 JPEG 또는 PNG로 일괄 변환합니다.</string>
+    <string name="select_images">이미지 선택</string>
+    <string name="output_format">출력 포맷</string>
+    <string name="image_quality">이미지 품질</string>
+    <string name="convert">변환하기</string>
+    <string name="save_all">모두 저장</string>
+    <string name="save_complete">저장 완료</string>
+    <string name="images_saved_format">%1$d개 이미지가 저장되었습니다.</string>
+    <string name="multi_image_selected">%1$d개 이미지가 선택되었습니다</string>
+</resources>

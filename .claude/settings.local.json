@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git init && git add -A)",
+      "Bash(git status -u)",
+      "Bash(git rm --cached app/litephoto-release.jks 2>/dev/null; git rm --cached .claude/settings.local.json 2>/dev/null; git add -A)"
+    ]
+  }
+}
