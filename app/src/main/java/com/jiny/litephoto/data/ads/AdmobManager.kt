@@ -11,6 +11,9 @@ import com.google.android.gms.ads.MobileAds
 import com.google.android.gms.ads.rewardedinterstitial.RewardedInterstitialAd
 import com.google.android.gms.ads.rewardedinterstitial.RewardedInterstitialAdLoadCallback
 import com.jiny.litephoto.BuildConfig
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 
 object AdmobManager {
 
@@ -24,8 +27,16 @@ object AdmobManager {
 
     private var rewardedInterstitialAd: RewardedInterstitialAd? = null
 
+    /**
+     * Ads may only be requested once [ConsentManager] has established that the
+     * user's consent state allows it.
+     */
+    private val _adsAllowed = MutableStateFlow(false)
+    val adsAllowed: StateFlow<Boolean> = _adsAllowed.asStateFlow()
+
     fun initialize(context: Context) {
-        MobileAds.initialize(context)
+        MobileAds.initialize(context.applicationContext)
+        _adsAllowed.value = true
     }
 
     fun getCompressBannerAdUnitId(): String =
@@ -41,6 +52,7 @@ object AdmobManager {
         if (BuildConfig.DEBUG) TEST_REWARDED_INTERSTITIAL else REWARDED_INTERSTITIAL
 
     fun loadRewardedInterstitialAd(context: Context) {
+        if (!_adsAllowed.value) return
         val adUnitId = getRewardedInterstitialAdUnitId()
         RewardedInterstitialAd.load(
             context,

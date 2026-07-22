@@ -1,5 +1,6 @@
 package com.jiny.litephoto.presentation.settings
 
+import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.clickable
@@ -19,12 +20,15 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.PhotoCamera
+import androidx.compose.material.icons.filled.PrivacyTip
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -40,6 +44,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.jiny.litephoto.R
 import com.jiny.litephoto.data.ads.AdmobManager
+import com.jiny.litephoto.data.ads.ConsentManager
 import com.jiny.litephoto.domain.model.ImageFormat
 import com.jiny.litephoto.presentation.components.AdBanner
 
@@ -88,6 +93,41 @@ fun SettingsScreen(
                     )
                 }
             }
+        }
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        // Metadata preservation
+        SettingsCard(
+            icon = Icons.Default.PhotoCamera,
+            title = stringResource(R.string.preserve_metadata),
+            subtitle = stringResource(
+                if (uiState.preserveMetadata) {
+                    R.string.preserve_metadata_on
+                } else {
+                    R.string.preserve_metadata_off
+                }
+            ),
+            onClick = { viewModel.onPreserveMetadataChanged(!uiState.preserveMetadata) }
+        ) {
+            Switch(
+                checked = uiState.preserveMetadata,
+                onCheckedChange = { viewModel.onPreserveMetadataChanged(it) }
+            )
+        }
+
+        if (uiState.privacyOptionsRequired) {
+            Spacer(modifier = Modifier.height(8.dp))
+
+            // Ad consent (required by AdMob wherever a CMP applies)
+            SettingsCard(
+                icon = Icons.Default.PrivacyTip,
+                title = stringResource(R.string.privacy_options),
+                subtitle = stringResource(R.string.privacy_options_body),
+                onClick = {
+                    (context as? Activity)?.let { ConsentManager.showPrivacyOptionsForm(it) }
+                }
+            )
         }
 
         Spacer(modifier = Modifier.height(8.dp))

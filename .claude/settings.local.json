@@ -3,7 +3,20 @@
     "allow": [
       "Bash(git init && git add -A)",
       "Bash(git status -u)",
-      "Bash(git rm --cached app/litephoto-release.jks 2>/dev/null; git rm --cached .claude/settings.local.json 2>/dev/null; git add -A)"
+      "Bash(git rm --cached app/litephoto-release.jks 2>/dev/null; git rm --cached .claude/settings.local.json 2>/dev/null; git add -A)",
+      "Bash(git commit -m \"$\\(cat <<'EOF'\nInitial commit: LitePhoto Android app\n\nImage compression and HEIC conversion app built with Jetpack Compose, following clean architecture with domain/data/presentation layers.\nEOF\n\\)\")",
+      "Bash(gh repo create ImageCompress-Android --public --source=. --push)",
+      "Bash(./gradlew assembleDebug 2>&1 | tail -20)",
+      "Bash(git add app/src/main/AndroidManifest.xml app/src/main/java/com/jiny/litephoto/LitePhotoApp.kt app/src/main/java/com/jiny/litephoto/data/ads/AdmobManager.kt app/src/main/java/com/jiny/litephoto/domain/usecase/ConvertFormatUseCase.kt app/src/main/java/com/jiny/litephoto/domain/usecase/ConvertHeicUseCase.kt app/src/main/java/com/jiny/litephoto/presentation/compress/CompressScreen.kt app/src/main/java/com/jiny/litephoto/presentation/convert/ app/src/main/java/com/jiny/litephoto/presentation/heic/ app/src/main/java/com/jiny/litephoto/presentation/navigation/AppNavigation.kt app/src/main/res/values/strings.xml app/src/main/res/values-ko/strings.xml app/src/main/res/values-ja/strings.xml app/src/main/res/values-de/strings.xml app/src/main/res/values-ms/strings.xml)",
+      "Bash(./gradlew bundleRelease 2>&1 | tail -10)",
+      "Bash(git commit -m \"$\\(cat <<'EOF'\nHEIC 변환을 포맷 변환으로 변경 및 광고 키 업데이트\n\n- HEIC 변환 기능을 JPEG ↔ PNG 포맷 변환으로 교체\n- heic/ → convert/ 디렉토리 리네이밍\n- AdMob 광고 키 전체 업데이트 \\(앱 ID, 배너, 설정\\)\n- 이미지 압축 저장 시 보상형 전면광고 추가\nEOF\n\\)\")",
+      "Bash(./gradlew :app:assembleDebug --dry-run 2>&1 | head -30)",
+      "Bash(./gradlew bundleRelease 2>&1)",
+      "Bash(git add app/src/main/ic_launcher-playstore.png app/src/main/res/drawable/ic_launcher_background.xml app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml app/src/main/res/mipmap-hdpi/ app/src/main/res/mipmap-mdpi/ app/src/main/res/mipmap-xhdpi/ app/src/main/res/mipmap-xxhdpi/ app/src/main/res/mipmap-xxxhdpi/)",
+      "Bash(git commit -m \"$\\(cat <<'EOF'\n앱 아이콘 업데이트\nEOF\n\\)\")",
+      "Bash(git push)",
+      "Bash(./gradlew assembleDebug 2>&1 | tail -5)",
+      "Bash(java -version)"
     ]
   }
 }

@@ -35,20 +35,26 @@ class DefaultImageSaveRepository(
                 contentValues
             ) ?: throw IllegalStateException("Failed to create MediaStore entry")
 
-            context.contentResolver.openOutputStream(uri)?.use { outputStream ->
-                outputStream.write(image.compressedData)
-            } ?: throw IllegalStateException("Failed to open output stream")
+            try {
+                context.contentResolver.openOutputStream(uri)?.use { outputStream ->
+                    outputStream.write(image.compressedData)
+                } ?: throw IllegalStateException("Failed to open output stream")
 
-            contentValues.clear()
-            contentValues.put(MediaStore.Images.Media.IS_PENDING, 0)
-            context.contentResolver.update(uri, contentValues, null, null)
+                contentValues.clear()
+                contentValues.put(MediaStore.Images.Media.IS_PENDING, 0)
+                context.contentResolver.update(uri, contentValues, null, null)
 
-            uri
+                uri
+            } catch (error: Throwable) {
+                context.contentResolver.delete(uri, null, null)
+                throw error
+            }
         }
 
     override suspend fun getShareUri(image: CompressedImage): Uri =
         withContext(Dispatchers.IO) {
-            val cacheDir = File(context.cacheDir, "shared_images").apply { mkdirs() }
+            val cacheDir = File(context.cacheDir, SHARE_CACHE_DIR).apply { mkdirs() }
+            pruneShareCache(cacheDir)
             val baseName = image.name.substringBeforeLast(".")
             val extension = image.format.extension
             val file = File(cacheDir, "${baseName}_compressed.${extension}")
@@ -60,4 +66,34 @@ class DefaultImageSaveRepository(
                 file
             )
         }
+
+    /**
+     * Files handed to other apps through the FileProvider cannot be deleted right
+     * after sharing, so they are evicted on a later share instead.
+     *
+     * Only entries older than [MIN_EVICTION_AGE_MILLIS] are eligible: sharing a
+     * multi-image selection writes one file per image through this method, and
+     * evicting on size alone would delete files the very same share still points at.
+     */
+    private fun pruneShareCache(cacheDir: File) {
+        val files = cacheDir.listFiles() ?: return
+        val now = System.currentTimeMillis()
+        var totalBytes = files.sumOf { it.length() }
+
+        files.filter { now - it.lastModified() > MIN_EVICTION_AGE_MILLIS }
+            .sortedBy { it.lastModified() }
+            .forEach { file ->
+                val expired = now - file.lastModified() > SHARE_CACHE_TTL_MILLIS
+                if (!expired && totalBytes <= MAX_SHARE_CACHE_BYTES) return
+                val length = file.length()
+                if (file.delete()) totalBytes -= length
+            }
+    }
+
+    private companion object {
+        const val SHARE_CACHE_DIR = "shared_images"
+        const val MAX_SHARE_CACHE_BYTES = 50L * 1024 * 1024
+        const val SHARE_CACHE_TTL_MILLIS = 24L * 60 * 60 * 1000
+        const val MIN_EVICTION_AGE_MILLIS = 10L * 60 * 1000
+    }
 }

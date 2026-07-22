@@ -25,6 +25,15 @@ class DefaultSettingsRepository(
         prefs.edit().putString(KEY_IMAGE_FORMAT, format.name).apply()
     }
 
+    // Defaults to off: copying the source EXIF also copies GPS coordinates, so
+    // the privacy-preserving choice is the one the user has to opt out of.
+    override fun getPreserveMetadata(): Boolean =
+        prefs.getBoolean(KEY_PRESERVE_METADATA, false)
+
+    override fun setPreserveMetadata(preserve: Boolean) {
+        prefs.edit().putBoolean(KEY_PRESERVE_METADATA, preserve).apply()
+    }
+
     override fun getAppVersion(): String {
         return try {
             val packageInfo = context.packageManager.getPackageInfo(context.packageName, 0)
@@ -36,5 +45,6 @@ class DefaultSettingsRepository(
 
     companion object {
         private const val KEY_IMAGE_FORMAT = "image_format"
+        private const val KEY_PRESERVE_METADATA = "preserve_metadata"
     }
 }

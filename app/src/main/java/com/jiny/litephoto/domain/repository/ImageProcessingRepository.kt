@@ -13,6 +13,13 @@ interface ImageProcessingRepository {
         format: ImageFormat
     ): CompressedImage
 
+    suspend fun compressImageToTargetSize(
+        uri: Uri,
+        targetBytes: Long,
+        sizeScale: Float,
+        format: ImageFormat
+    ): CompressedImage
+
     suspend fun getImageInfo(uri: Uri): ImageInfo
 
     data class ImageInfo(

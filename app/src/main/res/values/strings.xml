@@ -13,6 +13,8 @@
     <string name="error">Error</string>
     <string name="save">Save</string>
     <string name="share">Share</string>
+    <string name="share_all">Share All</string>
+    <string name="compressed">Compressed</string>
 
     <!-- Quality -->
     <string name="original">Original</string>
@@ -24,11 +26,45 @@
     <!-- Compress -->
     <string name="image_weight">Image Weight</string>
     <string name="image_weight_body">Reducing image weight may degrade quality.\nCheck the preview at the top.</string>
+    <string name="presets">Presets</string>
+    <string name="presets_body">Choose a quick preset for common upload targets, or keep custom settings.</string>
+    <string name="overview_title">Current Setup</string>
+    <string name="ready_to_save_format">Ready to save at %1$s.</string>
+    <string name="preset_custom">Custom</string>
+    <string name="preset_email">Email</string>
+    <string name="preset_instagram">Instagram</string>
+    <string name="preset_marketplace">Marketplace</string>
+    <string name="preset_screenshot">Screenshot</string>
+    <string name="preset_document">Document</string>
+    <string name="compression_mode">Compression Mode</string>
+    <string name="compression_mode_body">Choose between a manual quality level or fitting the image to a target file size.</string>
+    <string name="quality_mode">Quality</string>
+    <string name="target_mode">Target Size</string>
+    <string name="target_file_size">Target File Size</string>
+    <string name="target_file_size_body">LitePhoto will compress as close as possible to %1$s or below.</string>
+    <string name="target_matched">target</string>
+    <string name="target_closest_result">closest result</string>
+    <string name="compare_preview">Drag to compare the original and compressed image.</string>
+    <string name="summary_title">Batch Summary</string>
+    <string name="summary_pending">Compression results are not ready yet.</string>
+    <string name="summary_waiting">Waiting for compressed output.</string>
+    <string name="current_image_position">Image %1$d of %2$d</string>
+    <string name="target_result_ready">Ready at %1$s.</string>
+    <string name="target_result_processing">Compressing this image toward %1$s.</string>
+    <string name="target_result_pending">Select this image to prepare a result near %1$s.</string>
+    <string name="summary_sizes">Original %1$s → Compressed %2$s</string>
+    <string name="summary_status">%1$d/%2$d done • %3$d%% reduced</string>
+    <string name="compress_progress_format">%1$d / %2$d images processed</string>
     <string name="image_size">Image Size</string>
     <string name="image_size_body">Smaller image sizes result in reduced file size.\nCheck the resized image through the image preview at the top.</string>
     <string name="compress_notice">Compressed capacity estimates may not be accurate.</string>
     <string name="add_photo_title">Click the button to add a photo.</string>
     <string name="add_photo_body">After adding a photo, the save button will be enabled.</string>
+    <string name="error_compress_all_failed">Failed to compress the selected images.</string>
+    <string name="error_compress_partial_failed">%1$d images could not be compressed.</string>
+    <string name="error_compress_current_failed">Failed to compress the selected image.</string>
+    <string name="error_save_all_failed">Failed to save the selected images.</string>
+    <string name="error_save_partial_failed">%1$d images could not be saved.</string>
 
     <!-- Download -->
     <string name="download_complete">Download Complete</string>
@@ -54,13 +90,31 @@
 
     <!-- Format Convert -->
     <string name="format_conversion_title">Image Format Conversion</string>
-    <string name="format_conversion_desc">Batch convert JPEG ↔ PNG image formats.</string>
+    <string name="format_conversion_desc">Batch convert JPEG, PNG, and WebP image formats.</string>
     <string name="select_images">Select Images</string>
+    <string name="add_images">Add Images</string>
+    <string name="replace_current">Replace Current</string>
+    <string name="remove_current">Remove Current</string>
+    <string name="clear_all">Clear All</string>
     <string name="output_format">Output Format</string>
+    <string name="format_output_body">Choose the format you want to export for all selected images.</string>
     <string name="image_quality">Image Quality</string>
+    <string name="convert_quality_body">Use a higher quality for photos and a normal setting for lighter files.</string>
+    <string name="convert_progress_title">Conversion Progress</string>
+    <string name="convert_progress_body">LitePhoto is converting and saving your selected images.</string>
     <string name="convert">Convert</string>
     <string name="save_all">Save All</string>
     <string name="save_complete">Save Complete</string>
     <string name="images_saved_format">%1$d images have been saved.</string>
+    <string name="images_saved_partial_format">%1$d images were saved.</string>
+    <string name="images_saved_partial_with_failure_format">%1$d images saved, %2$d failed.</string>
     <string name="multi_image_selected">%1$d images selected</string>
+    <string name="error_cause_format">Cause: %1$s</string>
+    <string name="error_convert_all_failed">Failed to convert the selected images.</string>
+    <string name="error_convert_partial_failed">%1$d images could not be converted.</string>
+    <string name="preserve_metadata">Keep Photo Metadata</string>
+    <string name="preserve_metadata_on">Shooting date, camera and GPS are copied to the result.</string>
+    <string name="preserve_metadata_off">Metadata such as location is removed from the result.</string>
+    <string name="privacy_options">Privacy Options</string>
+    <string name="privacy_options_body">Review or change your ad consent choices.</string>
 </resources>

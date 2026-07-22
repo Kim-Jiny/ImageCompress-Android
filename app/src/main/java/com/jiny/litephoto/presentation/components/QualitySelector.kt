@@ -23,9 +23,7 @@ fun QualitySelector(
     qualities: List<ImageQuality> = ImageQuality.entries
 ) {
     SingleChoiceSegmentedButtonRow(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp)
+        modifier = modifier.fillMaxWidth()
     ) {
         qualities.forEachIndexed { index, quality ->
             SegmentedButton(

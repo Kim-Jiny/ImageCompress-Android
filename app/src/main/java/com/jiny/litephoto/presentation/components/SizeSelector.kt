@@ -28,9 +28,7 @@ fun SizeSelector(
     modifier: Modifier = Modifier
 ) {
     SingleChoiceSegmentedButtonRow(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp)
+        modifier = modifier.fillMaxWidth()
     ) {
         sizeOptions.forEachIndexed { index, option ->
             SegmentedButton(
