@@ -108,4 +108,7 @@
     <string name="preserve_metadata_off">Metadata seperti lokasi dibuang daripada hasil.</string>
     <string name="privacy_options">Pilihan Privasi</string>
     <string name="privacy_options_body">Semak atau ubah persetujuan iklan anda.</string>
+    <string name="advanced_settings">Lanjutan</string>
+    <string name="target_off">Mati</string>
+    <string name="convert_and_save">Tukar &amp; Simpan</string>
 </resources>

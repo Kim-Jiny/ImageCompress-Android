@@ -23,12 +23,13 @@ fun ImageThumbnailRow(
     images: List<Uri>,
     selectedIndex: Int,
     onImageSelected: (Int) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    horizontalPadding: androidx.compose.ui.unit.Dp = 16.dp
 ) {
     LazyRow(
         modifier = modifier,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
-        contentPadding = PaddingValues(horizontal = 16.dp)
+        contentPadding = PaddingValues(horizontal = horizontalPadding)
     ) {
         itemsIndexed(images) { index, uri ->
             val isSelected = index == selectedIndex

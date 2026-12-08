@@ -108,4 +108,7 @@
     <string name="preserve_metadata_off">位置情報などのメタデータは結果から削除されます。</string>
     <string name="privacy_options">プライバシー設定</string>
     <string name="privacy_options_body">広告の同意設定を確認・変更します。</string>
+    <string name="advanced_settings">詳細設定</string>
+    <string name="target_off">オフ</string>
+    <string name="convert_and_save">変換して保存</string>
 </resources>

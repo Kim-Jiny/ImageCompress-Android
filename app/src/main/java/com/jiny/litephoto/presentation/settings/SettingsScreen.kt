@@ -59,8 +59,15 @@ fun SettingsScreen(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(top = 8.dp)
+            .padding(top = 20.dp)
     ) {
+        Text(
+            text = stringResource(R.string.setting),
+            style = MaterialTheme.typography.headlineLarge,
+            modifier = Modifier.padding(horizontal = 20.dp, vertical = 0.dp)
+        )
+        Spacer(modifier = Modifier.height(16.dp))
+
         // Version info
         SettingsCard(
             icon = Icons.Default.Info,
@@ -69,7 +76,7 @@ fun SettingsScreen(
             onClick = null
         )
 
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(12.dp))
 
         // Image format
         var formatMenuExpanded by remember { mutableStateOf(false) }
@@ -95,7 +102,7 @@ fun SettingsScreen(
             }
         }
 
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(12.dp))
 
         // Metadata preservation
         SettingsCard(
@@ -117,7 +124,7 @@ fun SettingsScreen(
         }
 
         if (uiState.privacyOptionsRequired) {
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(12.dp))
 
             // Ad consent (required by AdMob wherever a CMP applies)
             SettingsCard(
@@ -130,7 +137,7 @@ fun SettingsScreen(
             )
         }
 
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(12.dp))
 
         // Contact us
         SettingsCard(
@@ -154,7 +161,7 @@ fun SettingsScreen(
 
         Spacer(modifier = Modifier.weight(1f))
         AdBanner(adUnitId = AdmobManager.getSettingsBannerAdUnitId())
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(12.dp))
     }
 }
 
@@ -169,12 +176,12 @@ private fun SettingsCard(
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp)
+            .padding(horizontal = 20.dp)
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant
+            containerColor = MaterialTheme.colorScheme.surface
         ),
-        shape = RoundedCornerShape(12.dp)
+        shape = RoundedCornerShape(20.dp)
     ) {
         Row(
             modifier = Modifier
@@ -201,7 +208,10 @@ private fun SettingsCard(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-            content?.invoke()
+            if (content != null) {
+                Spacer(modifier = Modifier.width(12.dp))
+                content()
+            }
         }
     }
 }

@@ -108,4 +108,7 @@
     <string name="preserve_metadata_off">Metadaten wie der Standort werden entfernt.</string>
     <string name="privacy_options">Datenschutzoptionen</string>
     <string name="privacy_options_body">Einwilligung für Werbung prüfen oder ändern.</string>
+    <string name="advanced_settings">Erweitert</string>
+    <string name="target_off">Aus</string>
+    <string name="convert_and_save">Umwandeln &amp; sichern</string>
 </resources>

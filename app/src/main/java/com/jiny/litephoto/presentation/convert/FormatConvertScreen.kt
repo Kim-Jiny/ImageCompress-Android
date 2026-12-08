@@ -63,6 +63,19 @@ import com.jiny.litephoto.domain.model.ImageQuality
 import com.jiny.litephoto.presentation.components.AdBanner
 import com.jiny.litephoto.presentation.components.ImageThumbnailRow
 import com.jiny.litephoto.presentation.components.QualitySelector
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.IconButton
+import androidx.compose.ui.draw.clip
+import com.jiny.litephoto.presentation.components.AppCard
+import com.jiny.litephoto.presentation.components.SectionLabel
 
 @Composable
 fun FormatConvertScreen(
@@ -111,326 +124,229 @@ fun FormatConvertScreen(
         }
     }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(top = 8.dp)
-    ) {
-        ConvertOverviewCard(uiState = uiState)
+    val hasImages = uiState.selectedImages.isNotEmpty()
+    val busy = uiState.isConverting
+    fun launchPicker(append: Boolean) {
+        appendMode = append
+        photoPickerLauncher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+    }
+    var menuOpen by remember { mutableStateOf(false) }
 
-        Spacer(modifier = Modifier.height(16.dp))
-
-        ConvertImageManagementBar(
-            hasImages = uiState.selectedImages.isNotEmpty(),
-            onAdd = {
-                appendMode = true
-                photoPickerLauncher.launch(
-                    PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
-                )
-            },
-            onReplace = {
-                replaceImageLauncher.launch(
-                    PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
-                )
-            },
-            onRemove = { viewModel.removeCurrentImage() },
-            onClear = { viewModel.clearImages() }
-        )
-
-        Spacer(modifier = Modifier.height(12.dp))
-
-        // Select images button
-        Button(
-            onClick = {
-                appendMode = false
-                photoPickerLauncher.launch(
-                    PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
-                )
-            },
+    Column(modifier = Modifier.fillMaxSize()) {
+        Column(
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                contentColor = MaterialTheme.colorScheme.onSecondaryContainer
-            )
+                .weight(1f)
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp)
         ) {
-            Icon(Icons.Default.AddPhotoAlternate, contentDescription = null)
-            Spacer(modifier = Modifier.size(8.dp))
-            Text(stringResource(R.string.select_images))
-        }
-
-        // Selected images info
-        if (uiState.selectedImages.isNotEmpty()) {
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(
-                text = stringResource(R.string.multi_image_selected, uiState.selectedImages.size),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.padding(horizontal = 16.dp)
-            )
-
-            Spacer(modifier = Modifier.height(8.dp))
-            ImageThumbnailRow(
-                images = uiState.selectedImages,
-                selectedIndex = uiState.currentIndex,
-                onImageSelected = { viewModel.onCurrentIndexChanged(it) }
-            )
-        }
-
-        Spacer(modifier = Modifier.height(20.dp))
-
-        ConvertSectionCard(
-            title = stringResource(R.string.output_format),
-            description = stringResource(R.string.format_output_body)
-        ) {
-            SingleChoiceSegmentedButtonRow(
-                modifier = Modifier.fillMaxWidth()
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(top = 20.dp, bottom = 16.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                ImageFormat.entries.forEachIndexed { index, format ->
-                    SegmentedButton(
-                        selected = format == uiState.outputFormat,
-                        onClick = { viewModel.onOutputFormatChanged(format) },
-                        shape = SegmentedButtonDefaults.itemShape(
-                            index = index,
-                            count = ImageFormat.entries.size
-                        ),
-                        colors = SegmentedButtonDefaults.colors(
-                            activeContainerColor = MaterialTheme.colorScheme.primary,
-                            activeContentColor = MaterialTheme.colorScheme.onPrimary
+                Text(
+                    text = stringResource(R.string.format_convert),
+                    style = MaterialTheme.typography.headlineLarge,
+                    modifier = Modifier.weight(1f)
+                )
+                if (hasImages) {
+                    FilledTonalIconButton(
+                        onClick = { launchPicker(append = true) },
+                        enabled = !busy,
+                        colors = IconButtonDefaults.filledTonalIconButtonColors(
+                            containerColor = MaterialTheme.colorScheme.primaryContainer,
+                            contentColor = MaterialTheme.colorScheme.primary
                         )
                     ) {
-                        Text(format.displayName)
+                        Icon(Icons.Default.AddPhotoAlternate, contentDescription = stringResource(R.string.add_images))
+                    }
+                    Box {
+                        IconButton(onClick = { menuOpen = true }, enabled = !busy) {
+                            Icon(Icons.Default.MoreVert, contentDescription = null)
+                        }
+                        DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.replace_current)) },
+                                leadingIcon = { Icon(Icons.Default.Edit, contentDescription = null) },
+                                onClick = {
+                                    menuOpen = false
+                                    replaceImageLauncher.launch(
+                                        PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                                    )
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.remove_current)) },
+                                leadingIcon = { Icon(Icons.Default.DeleteOutline, contentDescription = null) },
+                                onClick = { menuOpen = false; viewModel.removeCurrentImage() }
+                            )
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.clear_all)) },
+                                leadingIcon = { Icon(Icons.Default.ClearAll, contentDescription = null) },
+                                onClick = { menuOpen = false; viewModel.clearImages() }
+                            )
+                        }
                     }
                 }
             }
-        }
 
-        Spacer(modifier = Modifier.height(12.dp))
+            if (!hasImages) {
+                AppCard(contentPadding = 32) {
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(88.dp)
+                                .clip(CircleShape)
+                                .background(MaterialTheme.colorScheme.primary),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.SwapHoriz,
+                                contentDescription = null,
+                                modifier = Modifier.size(40.dp),
+                                tint = MaterialTheme.colorScheme.onPrimary
+                            )
+                        }
+                        Spacer(modifier = Modifier.height(20.dp))
+                        Text(
+                            text = stringResource(R.string.format_conversion_title),
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            textAlign = TextAlign.Center
+                        )
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text(
+                            text = stringResource(R.string.format_conversion_desc),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Center
+                        )
+                        Spacer(modifier = Modifier.height(24.dp))
+                        Button(
+                            onClick = { launchPicker(append = false) },
+                            modifier = Modifier.height(54.dp),
+                            shape = CircleShape,
+                            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
+                        ) {
+                            Icon(Icons.Default.AddPhotoAlternate, contentDescription = null)
+                            Spacer(modifier = Modifier.size(8.dp))
+                            Text(stringResource(R.string.select_images), fontWeight = FontWeight.SemiBold)
+                        }
+                    }
+                }
+            } else {
+                AppCard(contentPadding = 16) {
+                    Text(
+                        text = stringResource(R.string.multi_image_selected, uiState.selectedImages.size),
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.Medium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(modifier = Modifier.height(12.dp))
+                    ImageThumbnailRow(
+                        images = uiState.selectedImages,
+                        selectedIndex = uiState.currentIndex,
+                        onImageSelected = { viewModel.onCurrentIndexChanged(it) },
+                        horizontalPadding = 0.dp
+                    )
+                }
 
-        ConvertSectionCard(
-            title = stringResource(R.string.image_quality),
-            description = stringResource(R.string.convert_quality_body)
-        ) {
-            QualitySelector(
-                selected = uiState.quality,
-                onQualitySelected = { viewModel.onQualityChanged(it) },
-                qualities = listOf(ImageQuality.HIGH, ImageQuality.NORMAL, ImageQuality.LOW)
-            )
-        }
+                Spacer(modifier = Modifier.height(16.dp))
 
-        Spacer(modifier = Modifier.height(24.dp))
+                AppCard {
+                    SectionLabel(stringResource(R.string.output_format))
+                    Spacer(modifier = Modifier.height(10.dp))
+                    SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                        ImageFormat.entries.forEachIndexed { index, format ->
+                            SegmentedButton(
+                                selected = format == uiState.outputFormat,
+                                onClick = { viewModel.onOutputFormatChanged(format) },
+                                enabled = !busy,
+                                shape = SegmentedButtonDefaults.itemShape(
+                                    index = index,
+                                    count = ImageFormat.entries.size
+                                ),
+                                colors = SegmentedButtonDefaults.colors(
+                                    activeContainerColor = MaterialTheme.colorScheme.primary,
+                                    activeContentColor = MaterialTheme.colorScheme.onPrimary
+                                )
+                            ) {
+                                Text(format.displayName)
+                            }
+                        }
+                    }
 
-        // Progress
-        if (uiState.isConverting) {
-            ConvertSectionCard(
-                title = stringResource(R.string.convert_progress_title),
-                description = stringResource(R.string.convert_progress_body)
-            ) {
-                LinearProgressIndicator(
-                    progress = { uiState.progress },
-                    modifier = Modifier.fillMaxWidth(),
-                    color = MaterialTheme.colorScheme.primary
-                )
-                Spacer(modifier = Modifier.height(8.dp))
-                Text(
-                    text = "${uiState.currentProgress} / ${uiState.totalProgress}",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.fillMaxWidth(),
-                    textAlign = TextAlign.Center
-                )
-                Spacer(modifier = Modifier.height(8.dp))
-                TextButton(
-                    onClick = { viewModel.cancelConversion() },
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text(stringResource(R.string.cancel))
+                    Spacer(modifier = Modifier.height(20.dp))
+                    SectionLabel(stringResource(R.string.image_quality))
+                    Spacer(modifier = Modifier.height(10.dp))
+                    QualitySelector(
+                        selected = uiState.quality,
+                        onQualitySelected = { viewModel.onQualityChanged(it) },
+                        qualities = listOf(ImageQuality.HIGH, ImageQuality.NORMAL, ImageQuality.LOW)
+                    )
+                }
+
+                if (busy) {
+                    Spacer(modifier = Modifier.height(16.dp))
+                    AppCard {
+                        LinearProgressIndicator(
+                            progress = { uiState.progress },
+                            modifier = Modifier.fillMaxWidth(),
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text(
+                            text = "${uiState.currentProgress} / ${uiState.totalProgress}",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.fillMaxWidth(),
+                            textAlign = TextAlign.Center
+                        )
+                        TextButton(
+                            onClick = { viewModel.cancelConversion() },
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text(stringResource(R.string.cancel))
+                        }
+                    }
                 }
             }
             Spacer(modifier = Modifier.height(16.dp))
         }
 
-        // Convert & Save button
-        Button(
-            onClick = { viewModel.convertAndSave() },
-            enabled = uiState.selectedImages.isNotEmpty() && !uiState.isConverting,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(50.dp)
-                .padding(horizontal = 16.dp),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.primary
-            )
-        ) {
-            if (uiState.isConverting) {
-                CircularProgressIndicator(
-                    modifier = Modifier.size(20.dp),
-                    color = MaterialTheme.colorScheme.onPrimary,
-                    strokeWidth = 2.dp
-                )
-                Spacer(modifier = Modifier.size(8.dp))
+        if (hasImages) {
+            Surface(color = MaterialTheme.colorScheme.background) {
+                Button(
+                    onClick = { viewModel.convertAndSave() },
+                    enabled = !busy,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 20.dp, vertical = 10.dp)
+                        .height(54.dp),
+                    shape = CircleShape,
+                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
+                ) {
+                    if (busy) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(20.dp),
+                            color = MaterialTheme.colorScheme.onPrimary,
+                            strokeWidth = 2.dp
+                        )
+                    } else {
+                        Icon(Icons.Default.Download, contentDescription = null, modifier = Modifier.size(20.dp))
+                    }
+                    Spacer(modifier = Modifier.size(8.dp))
+                    Text(
+                        text = stringResource(R.string.convert_and_save),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                }
             }
-            Text(
-                text = if (uiState.isConverting) {
-                    stringResource(R.string.convert)
-                } else {
-                    stringResource(R.string.save_all)
-                },
-                style = MaterialTheme.typography.titleMedium
-            )
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
         AdBanner(adUnitId = AdmobManager.getFormatConvertBannerAdUnitId())
-        Spacer(modifier = Modifier.height(8.dp))
-    }
-}
-
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun ConvertImageManagementBar(
-    hasImages: Boolean,
-    onAdd: () -> Unit,
-    onReplace: () -> Unit,
-    onRemove: () -> Unit,
-    onClear: () -> Unit
-) {
-    FlowRow(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        AssistChip(
-            onClick = onAdd,
-            label = { Text(stringResource(R.string.add_images)) },
-            leadingIcon = { Icon(Icons.Default.AddPhotoAlternate, contentDescription = null) }
-        )
-        AssistChip(
-            onClick = onReplace,
-            enabled = hasImages,
-            label = { Text(stringResource(R.string.replace_current)) },
-            leadingIcon = { Icon(Icons.Default.Edit, contentDescription = null) }
-        )
-        AssistChip(
-            onClick = onRemove,
-            enabled = hasImages,
-            label = { Text(stringResource(R.string.remove_current)) },
-            leadingIcon = { Icon(Icons.Default.DeleteOutline, contentDescription = null) }
-        )
-        AssistChip(
-            onClick = onClear,
-            enabled = hasImages,
-            label = { Text(stringResource(R.string.clear_all)) },
-            leadingIcon = { Icon(Icons.Default.ClearAll, contentDescription = null) }
-        )
-    }
-}
-
-@Composable
-private fun ConvertOverviewCard(uiState: FormatConvertUiState) {
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.primaryContainer
-        ),
-        shape = RoundedCornerShape(20.dp)
-    ) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    Icons.Default.SwapHoriz,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(28.dp)
-                )
-                Spacer(modifier = Modifier.size(8.dp))
-                Text(
-                    text = stringResource(R.string.format_conversion_title),
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer
-                )
-            }
-            Spacer(modifier = Modifier.height(6.dp))
-            Text(
-                text = stringResource(R.string.format_conversion_desc),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f)
-            )
-            Spacer(modifier = Modifier.height(12.dp))
-            Text(
-                text = stringResource(R.string.multi_image_selected, uiState.selectedImages.size),
-                style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onPrimaryContainer
-            )
-            Spacer(modifier = Modifier.height(10.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                ConvertPill(label = uiState.outputFormat.displayName)
-                ConvertPill(label = stringResource(uiState.quality.labelResId))
-            }
-        }
-    }
-}
-
-@Composable
-private fun ConvertPill(label: String) {
-    Surface(
-        shape = RoundedCornerShape(999.dp),
-        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.85f)
-    ) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
-        )
-    }
-}
-
-@Composable
-private fun ConvertSectionCard(
-    title: String,
-    description: String,
-    content: @Composable ColumnScope.() -> Unit
-) {
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surface
-        ),
-        shape = RoundedCornerShape(18.dp)
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .border(
-                    width = 1.dp,
-                    color = MaterialTheme.colorScheme.outline.copy(alpha = 0.12f),
-                    shape = RoundedCornerShape(18.dp)
-                )
-                .padding(16.dp)
-        ) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-            Spacer(modifier = Modifier.height(4.dp))
-            Text(
-                text = description,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            Spacer(modifier = Modifier.height(12.dp))
-            content()
-        }
     }
 }

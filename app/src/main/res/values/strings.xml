@@ -117,4 +117,7 @@
     <string name="preserve_metadata_off">Metadata such as location is removed from the result.</string>
     <string name="privacy_options">Privacy Options</string>
     <string name="privacy_options_body">Review or change your ad consent choices.</string>
+    <string name="advanced_settings">Advanced</string>
+    <string name="target_off">Off</string>
+    <string name="convert_and_save">Convert &amp; Save</string>
 </resources>

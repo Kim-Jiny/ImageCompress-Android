@@ -183,6 +183,17 @@ class CompressViewModel(application: Application) : AndroidViewModel(application
         updateCompressionSettings { it.copy(targetSizeBytes = targetSizeBytes) }
     }
 
+    /** null = no target (quality mode), otherwise fit each photo under [bytes]. */
+    fun onTargetSelected(bytes: Long?) {
+        updateCompressionSettings { state ->
+            if (bytes == null) {
+                state.copy(compressionMode = CompressionMode.QUALITY)
+            } else {
+                state.copy(compressionMode = CompressionMode.TARGET_SIZE, targetSizeBytes = bytes)
+            }
+        }
+    }
+
     fun onSizeScaleChanged(scale: Float) {
         updateCompressionSettings { it.copy(sizeScale = scale) }
     }
