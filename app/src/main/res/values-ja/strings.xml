@@ -111,4 +111,5 @@
     <string name="advanced_settings">詳細設定</string>
     <string name="target_off">オフ</string>
     <string name="convert_and_save">変換して保存</string>
+    <string name="press_back_again">もう一度押すと終了します</string>
 </resources>

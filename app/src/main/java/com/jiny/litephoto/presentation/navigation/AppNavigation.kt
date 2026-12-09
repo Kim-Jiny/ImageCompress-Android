@@ -1,6 +1,14 @@
 package com.jiny.litephoto.presentation.navigation
 
+import android.app.Activity
+import android.os.SystemClock
+import android.widget.Toast
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Compress
 import androidx.compose.material.icons.filled.Settings
@@ -41,6 +49,28 @@ fun AppNavigation() {
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = navBackStackEntry?.destination
+    val context = LocalContext.current
+    var lastBackPress by remember { mutableLongStateOf(0L) }
+    val onCompressTab = currentDestination?.route == Screen.Compress.route
+
+    // Back from another tab returns to Compress; on Compress it takes two presses to leave.
+    BackHandler {
+        if (!onCompressTab) {
+            navController.navigate(Screen.Compress.route) {
+                popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                launchSingleTop = true
+                restoreState = true
+            }
+        } else {
+            val now = SystemClock.elapsedRealtime()
+            if (now - lastBackPress < 2000L) {
+                (context as? Activity)?.finish()
+            } else {
+                lastBackPress = now
+                Toast.makeText(context, context.getString(R.string.press_back_again), Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
 
     Scaffold(
         bottomBar = {

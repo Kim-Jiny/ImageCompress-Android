@@ -111,4 +111,5 @@
     <string name="advanced_settings">Erweitert</string>
     <string name="target_off">Aus</string>
     <string name="convert_and_save">Umwandeln &amp; sichern</string>
+    <string name="press_back_again">Zum Beenden erneut zurücktippen</string>
 </resources>

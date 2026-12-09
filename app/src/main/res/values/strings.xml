@@ -120,4 +120,5 @@
     <string name="advanced_settings">Advanced</string>
     <string name="target_off">Off</string>
     <string name="convert_and_save">Convert &amp; Save</string>
+    <string name="press_back_again">Press back again to exit</string>
 </resources>
