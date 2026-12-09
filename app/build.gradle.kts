@@ -32,8 +32,8 @@ android {
         applicationId = "com.jiny.litephoto"
         minSdk = 29
         targetSdk = 36
-        versionCode = 4
-        versionName = "1.1.1"
+        versionCode = 5
+        versionName = "1.2.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
